@@ -24,4 +24,7 @@ class Entry(models.Model):
 
     def __str__(self):
         """Return a simple string representing the entry."""
-        return f"{self.text[:50]}..."  # type: ignore
+        max_length = 50
+        return (
+            f"{self.text[:max_length]}..." if len(self.text) > max_length else self.text  # pyright: ignore
+        )
