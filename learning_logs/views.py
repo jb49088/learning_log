@@ -13,3 +13,11 @@ def topics(request):
     topics = Topic.objects.order_by("date_added")  # pyright: ignore
     context = {"topics": topics}
     return render(request, "learning_logs/topics.html", context)
+
+
+def topic(request, topic_id):
+    """Show a single topic and its entires."""
+    topic = Topic.objects.get(id=topic_id)  # pyright: ignore
+    entries = topic.entry_set.order_by("-date_added")
+    context = {"topic": topic, "entries": entries}
+    return render(request, "learning_logs/topic.html", context)
