@@ -28,5 +28,5 @@ class Entry(models.Model):
         """Return a simple string representing the entry."""
         max_length = 50
         return (
-            f"{self.text[:max_length]}..." if len(self.text) > max_length else self.text  # pyright: ignore
+            self.text if len(self.text) < max_length else f"{self.text[:max_length]}..."
         )
